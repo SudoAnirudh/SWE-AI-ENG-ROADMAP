@@ -86,13 +86,6 @@ function navigateTo(view, params = {}) {
     document.getElementById('view-milestones').classList.add('active');
     document.querySelector('.nav-btn[data-view="milestones"]').classList.add('active');
     renderMilestones();
-  } else if (view === 'docs') {
-    document.getElementById('view-docs').classList.add('active');
-    document.querySelector('.nav-btn[data-view="docs"]').classList.add('active');
-    if (params.file) {
-      selectedDocFile = params.file;
-    }
-    renderDocs();
   }
   
   // Close sidebar on mobile after navigation
@@ -881,18 +874,7 @@ function buildSearchIndex() {
     });
   });
   
-  // Index Documentation
-  if (typeof DOCS_LIST !== 'undefined') {
-    DOCS_LIST.forEach(d => {
-      searchIndex.push({
-        title: d.name,
-        category: 'Architecture Doc',
-        snippet: `Official specification for: ${d.name}`,
-        view: 'docs',
-        params: { file: d.file }
-      });
-    });
-  }
+
 }
 
 function setupGlobalSearch() {
@@ -1065,125 +1047,7 @@ function formatMarkdown(text) {
   return formatted;
 }
 
-// Documentation Specifications List
-const DOCS_LIST = [
-  { file: "00_PROJECT_OVERVIEW.md", name: "00. Project Overview" },
-  { file: "01_PRODUCT_REQUIREMENTS_DOCUMENT.md", name: "01. Product Requirements" },
-  { file: "02_IMPLEMENTATION_ROADMAP.md", name: "02. Implementation Roadmap" },
-  { file: "03_SYSTEM_ARCHITECTURE.md", name: "03. System Architecture" },
-  { file: "04_HIGH_LEVEL_DESIGN.md", name: "04. High-Level Design" },
-  { file: "05_LOW_LEVEL_DESIGN.md", name: "05. Low-Level Design" },
-  { file: "06_DATABASE_DESIGN.md", name: "06. Database Design" },
-  { file: "07_ER_DIAGRAM.md", name: "07. ER Diagram" },
-  { file: "08_API_SPECIFICATION.md", name: "08. API Specification" },
-  { file: "09_AUTHENTICATION.md", name: "09. Authentication" },
-  { file: "10_PWA_ARCHITECTURE.md", name: "10. PWA Architecture" },
-  { file: "11_FRONTEND_ARCHITECTURE.md", name: "11. Frontend Architecture" },
-  { file: "12_BACKEND_ARCHITECTURE.md", name: "12. Backend Architecture" },
-  { file: "13_AI_ENGINE.md", name: "13. AI Engine" },
-  { file: "14_RAG_ARCHITECTURE.md", name: "14. RAG Architecture" },
-  { file: "15_VECTOR_DATABASE.md", name: "15. Vector Database" },
-  { file: "16_PROMPT_LIBRARY.md", name: "16. Prompt Library" },
-  { file: "17_LEARNING_ENGINE.md", name: "17. Learning Engine" },
-  { file: "18_ROADMAP_GENERATOR.md", name: "18. Roadmap Generator" },
-  { file: "19_CAPSTONE_ENGINE.md", name: "19. Capstone Engine" },
-  { file: "20_DSA_ENGINE.md", name: "20. DSA Engine" },
-  { file: "21_SQL_ENGINE.md", name: "21. SQL Engine" },
-  { file: "22_DATABASE_ENGINE.md", name: "22. Database Engine" },
-  { file: "23_SYSTEM_DESIGN_ENGINE.md", name: "23. System Design Engine" },
-  { file: "24_INTERVIEW_ENGINE.md", name: "24. Interview Engine" },
-  { file: "25_FLASHCARD_ENGINE.md", name: "25. Flashcard Engine" },
-  { file: "26_ANALYTICS.md", name: "26. Analytics" },
-  { file: "27_GAMIFICATION.md", name: "27. Gamification" },
-  { file: "28_NOTIFICATION_SYSTEM.md", name: "28. Notification System" },
-  { file: "29_OFFLINE_SYNC.md", name: "29. Offline Sync" },
-  { file: "30_STATE_MANAGEMENT.md", name: "30. State Management" },
-  { file: "31_COMPONENT_LIBRARY.md", name: "31. Component Library" },
-  { file: "32_DESIGN_SYSTEM.md", name: "32. Design System" },
-  { file: "33_UI_UX_GUIDELINES.md", name: "33. UI/UX Guidelines" },
-  { file: "34_SECURITY.md", name: "34. Security" },
-  { file: "35_TESTING.md", name: "35. Testing" },
-  { file: "36_DEPLOYMENT.md", name: "36. Deployment" },
-  { file: "37_CI_CD.md", name: "37. CI/CD" },
-  { file: "38_MONITORING.md", name: "38. Monitoring" },
-  { file: "39_PERFORMANCE.md", name: "39. Performance" },
-  { file: "40_SCALABILITY.md", name: "40. Scalability" },
-  { file: "41_PROJECT_STRUCTURE.md", name: "41. Project Structure" },
-  { file: "42_DEVELOPMENT_GUIDELINES.md", name: "42. Development Guidelines" },
-  { file: "43_CODING_STANDARDS.md", name: "43. Coding Standards" },
-  { file: "44_WEEKLY_MILESTONES.md", name: "44. Weekly Milestones" },
-  { file: "45_30_DAY_ROADMAP.md", name: "45. 30-Day Roadmap" },
-  { file: "46_FINAL_CAPSTONE.md", name: "46. Final Capstone" },
-  { file: "47_FUTURE_SCOPE.md", name: "47. Future Scope" }
-];
 
-let selectedDocFile = null;
-
-function renderDocs() {
-  const tabsContainer = document.getElementById('docs-tabs-list');
-  if (!tabsContainer) return;
-  
-  tabsContainer.innerHTML = '';
-  
-  DOCS_LIST.forEach(d => {
-    const btn = document.createElement('button');
-    btn.className = 'guide-tab-btn';
-    btn.dataset.file = d.file;
-    btn.innerText = d.name;
-    
-    if (selectedDocFile === d.file) {
-      btn.classList.add('active');
-    }
-    
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('#docs-tabs-list .guide-tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      loadDocContent(d.file);
-    });
-    
-    tabsContainer.appendChild(btn);
-  });
-  
-  if (!selectedDocFile && DOCS_LIST.length > 0) {
-    selectedDocFile = DOCS_LIST[0].file;
-  }
-  
-  if (selectedDocFile) {
-    const activeBtn = tabsContainer.querySelector(`.guide-tab-btn[data-file="${selectedDocFile}"]`);
-    if (activeBtn) {
-      activeBtn.classList.add('active');
-    }
-    loadDocContent(selectedDocFile);
-  }
-}
-
-function loadDocContent(filename) {
-  selectedDocFile = filename;
-  const contentArea = document.getElementById('doc-reader-content');
-  if (!contentArea) return;
-  
-  contentArea.innerHTML = '<div style="text-align: center; padding: 40px; color: var(--text-muted);">Loading document specification...</div>';
-  
-  fetch(`docs/${filename}`)
-    .then(res => {
-      if (!res.ok) {
-        throw new Error(`Failed to load ${filename}`);
-      }
-      return res.text();
-    })
-    .then(text => {
-      contentArea.innerHTML = formatMarkdown(text);
-    })
-    .catch(err => {
-      console.error(err);
-      contentArea.innerHTML = `
-        <div style="padding: 24px; border: 1px solid var(--border-color); border-radius: 8px; background: rgba(255,0,0,0.1); color: #ff6b6b;">
-          <h4>Error Loading Document</h4>
-          <p>Could not fetch the document file <code>docs/${filename}</code>. Make sure the local web server is running and the file exists.</p>
-        </div>
-      `;
-    });
-}
 
 // Setup Event Listeners
 function setupEvents() {
