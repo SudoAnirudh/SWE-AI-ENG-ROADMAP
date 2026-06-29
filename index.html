@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>30-Day SWE / AI Engineer Roadmap</title>
+  <!-- Google Fonts: Inter & Fira Code -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- App Container -->
+  <div class="app-layout">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+          <span>ARoadmap</span>
+        </div>
+        <button class="mobile-toggle" id="mobile-sidebar-close" aria-label="Close menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <!-- Quick Progress Widget -->
+      <div class="progress-widget" id="sidebar-progress-card">
+        <div class="progress-ring-container">
+          <svg class="progress-ring" width="80" height="80">
+            <circle class="progress-ring-bg" cx="40" cy="40" r="34" />
+            <circle class="progress-ring-bar" id="global-progress-circle" cx="40" cy="40" r="34" />
+          </svg>
+          <div class="progress-percent" id="global-progress-text">0%</div>
+        </div>
+        <div class="progress-widget-info">
+          <h4>Overall Progress</h4>
+          <p id="global-progress-stats">0 of 120 completed</p>
+        </div>
+      </div>
+
+      <!-- Sidebar Navigation -->
+      <nav class="sidebar-nav">
+        <!-- Main Links -->
+        <div class="nav-section">
+          <button class="nav-btn active" data-view="dashboard">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+            <span>Dashboard</span>
+          </button>
+          <button class="nav-btn" data-view="guides">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            <span>Topic Guides</span>
+          </button>
+          <button class="nav-btn" data-view="references">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+            <span>Reference Lists</span>
+          </button>
+          <button class="nav-btn" data-view="milestones">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            <span>Milestones</span>
+          </button>
+        </div>
+
+        <!-- 30-Day Calendar Accordion -->
+        <div class="nav-section-title">ROADMAP SCHEDULE</div>
+        <div class="calendar-list" id="calendar-accordion">
+          <!-- Dynamically generated in app.js -->
+        </div>
+      </nav>
+      
+      <!-- Reset Progress button -->
+      <div class="sidebar-footer">
+        <button class="reset-btn" id="reset-progress-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M3 21v-5h5"></path></svg>
+          <span>Reset Progress</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Container -->
+    <main class="main-content">
+      
+      <!-- Top Header / Search bar -->
+      <header class="top-header">
+        <div class="header-left">
+          <button class="mobile-toggle" id="mobile-sidebar-open" aria-label="Open menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+          <div class="search-container">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="global-search" placeholder="Search lessons, coding challenges, guides...">
+            <div class="search-results-dropdown" id="search-results"></div>
+          </div>
+        </div>
+        <div class="header-right">
+          <span class="theme-tag">SWE/AI Curriculum</span>
+        </div>
+      </header>
+
+      <!-- View Containers -->
+      <div class="view-wrapper">
+        
+        <!-- View: Dashboard -->
+        <section class="view-panel active" id="view-dashboard">
+          <div class="dashboard-hero">
+            <div class="hero-text">
+              <h1>30-Day AI Engineer & SWE Roadmap</h1>
+              <p>Master programming internals, computer science structures, advanced system architectures, cloud infrastructure, and Agentic RAG applications from scratch.</p>
+            </div>
+            <div class="hero-stats">
+              <div class="stat-card">
+                <span class="stat-num" id="stat-completed-days">0/30</span>
+                <span class="stat-label">Days Complete</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-num" id="stat-quiz-avg">0%</span>
+                <span class="stat-label">Quiz Accuracy</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category Progress Sub-grid -->
+          <div class="category-grid">
+            <div class="category-card" data-category="theory">
+              <div class="category-header">
+                <h3>Core Theory</h3>
+                <span class="category-percent" id="cat-percent-theory">0%</span>
+              </div>
+              <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="cat-bar-theory"></div>
+              </div>
+              <p class="category-subtext" id="cat-stats-theory">0 of 30 complete</p>
+            </div>
+            <div class="category-card" data-category="dsa">
+              <div class="category-header">
+                <h3>DSA Practice</h3>
+                <span class="category-percent" id="cat-percent-dsa">0%</span>
+              </div>
+              <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="cat-bar-dsa"></div>
+              </div>
+              <p class="category-subtext" id="cat-stats-dsa">0 of 30 complete</p>
+            </div>
+            <div class="category-card" data-category="capstone">
+              <div class="category-header">
+                <h3>Capstone Projects</h3>
+                <span class="category-percent" id="cat-percent-capstone">0%</span>
+              </div>
+              <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="cat-bar-capstone"></div>
+              </div>
+              <p class="category-subtext" id="cat-stats-capstone">0 of 30 complete</p>
+            </div>
+            <div class="category-card" data-category="quiz">
+              <div class="category-header">
+                <h3>Topic Quizzes</h3>
+                <span class="category-percent" id="cat-percent-quiz">0%</span>
+              </div>
+              <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="cat-bar-quiz"></div>
+              </div>
+              <p class="category-subtext" id="cat-stats-quiz">0 of 30 complete</p>
+            </div>
+          </div>
+
+          <!-- Weekly Overview Map -->
+          <h2 class="section-title">Weekly Learning Path</h2>
+          <div class="weeks-grid" id="dashboard-weeks-grid">
+            <!-- Dynamically populated in app.js -->
+          </div>
+        </section>
+
+        <!-- View: Day Details -->
+        <section class="view-panel" id="view-day">
+          <div class="day-header-banner">
+            <div class="day-header-main">
+              <div class="phase-badge" id="day-phase">Core DSA</div>
+              <h2 id="day-title">Day X: Topic Name</h2>
+            </div>
+            <div class="day-quick-check">
+              <label class="custom-checkbox-large">
+                <input type="checkbox" id="day-global-checkbox">
+                <span class="checkmark-box">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </span>
+                <span>Mark Day Completed</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Day Learning Objectives -->
+          <div class="objectives-card">
+            <h4>Today's Learning Objectives</h4>
+            <ul id="day-objectives-list">
+              <!-- Dynamically populated -->
+            </ul>
+          </div>
+
+          <!-- Workspace Tabs -->
+          <div class="tabs-container">
+            <div class="tabs-header">
+              <button class="tab-btn active" data-tab="theory">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                <span>Theory & Architecture</span>
+              </button>
+              <button class="tab-btn" data-tab="code">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                <span>Code Example</span>
+              </button>
+              <button class="tab-btn" data-tab="practice">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                <span>Practice & Capstone</span>
+              </button>
+              <button class="tab-btn" data-tab="quiz">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                <span>Interactive Quiz</span>
+              </button>
+            </div>
+
+            <div class="tab-content active" id="tab-theory">
+              <div class="markdown-body" id="day-theory-text">
+                <!-- Theory goes here -->
+              </div>
+              <div class="complete-prompt-card">
+                <label class="custom-checkbox">
+                  <input type="checkbox" id="checkbox-theory">
+                  <span class="checkmark-box">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </span>
+                  <span>I have read and understood the theory concepts</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="tab-content" id="tab-code">
+              <div class="code-wrapper">
+                <div class="code-header">
+                  <span id="code-lang-label">PYTHON</span>
+                  <button class="copy-code-btn" id="copy-code-btn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    <span>Copy Code</span>
+                  </button>
+                </div>
+                <pre><code class="language-python" id="day-code-block"># Code block</code></pre>
+              </div>
+            </div>
+
+            <div class="tab-content" id="tab-practice">
+              <div class="practice-split">
+                <!-- Left: DSA Problems -->
+                <div class="dsa-panel">
+                  <h3>DSA Coding Challenges</h3>
+                  <p class="panel-desc">Implement clean algorithms for these target questions. Explain time and space complexity in your comments.</p>
+                  <ul class="dsa-list" id="day-dsa-list">
+                    <!-- Dynamic -->
+                  </ul>
+                  <div class="complete-prompt-card">
+                    <label class="custom-checkbox">
+                      <input type="checkbox" id="checkbox-dsa">
+                      <span class="checkmark-box">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      </span>
+                      <span>I have completed today's DSA coding practice</span>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Right: TaskForge Increment -->
+                <div class="capstone-panel">
+                  <h3>TaskForge Capstone Project Increment</h3>
+                  <p class="panel-desc">Build your portfolio app piece by piece. Today's integration requirements:</p>
+                  <div class="markdown-body" id="day-capstone-text">
+                    <!-- Dynamic -->
+                  </div>
+                  <div class="complete-prompt-card">
+                    <label class="custom-checkbox">
+                      <input type="checkbox" id="checkbox-capstone">
+                      <span class="checkmark-box">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      </span>
+                      <span>I have integrated today's Capstone feature</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-content" id="tab-quiz">
+              <div class="quiz-container">
+                <div class="quiz-score-banner hidden" id="quiz-score-banner">
+                  <div class="score-display">Quiz Score: <span id="quiz-score-value">0/3</span></div>
+                  <p id="quiz-score-msg">Keep studying!</p>
+                </div>
+                <div class="quiz-questions" id="quiz-questions-list">
+                  <!-- Dynamic questions -->
+                </div>
+                <div class="quiz-actions">
+                  <button class="primary-btn" id="submit-quiz-btn">Submit Answers</button>
+                  <button class="secondary-btn hidden" id="retry-quiz-btn">Retry Quiz</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- View: Topic Guides -->
+        <section class="view-panel" id="view-guides">
+          <div class="view-header">
+            <h2>Core Topic Reference Guides</h2>
+            <p>A comprehensive master key covering the 10 central subjects tested in Software Engineering and AI Systems interviews.</p>
+          </div>
+          <div class="guides-layout">
+            <!-- Left sub-navigation -->
+            <div class="guides-sub-nav" id="guides-tabs-list">
+              <!-- Dynamically populated buttons -->
+            </div>
+            <!-- Right guide view card -->
+            <div class="guide-display-card" id="guide-display-content">
+              <!-- Dynamically populated details -->
+            </div>
+          </div>
+        </section>
+
+        <!-- View: Reference Lists -->
+        <section class="view-panel" id="view-references">
+          <div class="view-header">
+            <h2>Reference Lists & Curated Drill Boards</h2>
+            <p>150 Data Structures & Algorithms challenges, 100 SQL queries, 50 System Design problems, and reference learning resources.</p>
+          </div>
+
+          <div class="ref-layout-tabs">
+            <button class="ref-tab-btn active" data-ref-tab="dsa">150 DSA Problems</button>
+            <button class="ref-tab-btn" data-ref-tab="sql">100 SQL Queries</button>
+            <button class="ref-tab-btn" data-ref-tab="system">50 DB & System Design Questions</button>
+            <button class="ref-tab-btn" data-ref-tab="resources">Recommended Resources</button>
+          </div>
+
+          <div class="ref-tab-content active" id="ref-content-dsa">
+            <div class="search-filter-row">
+              <input type="text" id="dsa-problem-search" placeholder="Filter problems by name or category...">
+            </div>
+            <div class="problems-grid" id="ref-dsa-grid">
+              <!-- Dynamic -->
+            </div>
+          </div>
+
+          <div class="ref-tab-content" id="ref-content-sql">
+            <div class="search-filter-row">
+              <input type="text" id="sql-problem-search" placeholder="Filter SQL queries by category...">
+            </div>
+            <div class="problems-grid" id="ref-sql-grid">
+              <!-- Dynamic -->
+            </div>
+          </div>
+
+          <div class="ref-tab-content" id="ref-content-system">
+            <div class="system-questions-list">
+              <h3>System Design & DB Questions</h3>
+              <ul class="system-questions" id="ref-system-list">
+                <!-- Dynamic -->
+              </ul>
+            </div>
+          </div>
+
+          <div class="ref-tab-content" id="ref-content-resources">
+            <div class="resources-layout">
+              <div class="resource-section">
+                <h3>Recommended Books</h3>
+                <ul id="ref-books-list"></ul>
+              </div>
+              <div class="resource-section">
+                <h3>Recommended Video Channels</h3>
+                <ul id="ref-videos-list"></ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- View: Milestones -->
+        <section class="view-panel" id="view-milestones">
+          <div class="view-header">
+            <h2>Weekly Milestones & Evaluation Gates</h2>
+            <p>Track your weekly checkpoints, checklist criteria, and mock interview prep targets.</p>
+          </div>
+          <div class="milestones-vertical-path" id="milestones-list-container">
+            <!-- Dynamic milestones cards -->
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
