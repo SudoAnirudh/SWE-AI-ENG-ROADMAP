@@ -1131,8 +1131,8 @@ code {
   gap: 12px;
   font-size: 0.82rem;
   font-weight: 500;
-  text-decoration: none;
-  color: inherit;
+  text-decoration: none !important;
+  color: var(--text-primary) !important;
   transition: all var(--transition-fast);
   cursor: pointer;
 }
@@ -1591,8 +1591,8 @@ code {
   background-color: var(--bg-tertiary);
   border-radius: var(--radius-sm);
   font-size: 0.78rem;
-  text-decoration: none;
-  color: inherit;
+  text-decoration: none !important;
+  color: var(--text-primary) !important;
   border: 1px solid var(--border-color);
   transition: all var(--transition-fast);
   cursor: pointer;
@@ -1867,3 +1867,373 @@ code {
     padding: 16px;
   }
 }
+
+/* LeetCode Workspace Modal & Playground Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(10, 10, 12, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999;
+}
+
+.workspace-modal-container {
+  width: 95vw;
+  height: 92vh;
+  max-width: 1600px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  animation: modalScaleIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+}
+
+@keyframes modalScaleIn {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.workspace-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background-color: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border-color);
+  height: 64px;
+}
+
+.workspace-title-area {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.workspace-back-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color var(--transition-fast);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.workspace-back-btn:hover {
+  color: var(--text-primary);
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.workspace-title-area h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.workspace-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lang-select-wrapper {
+  position: relative;
+}
+
+.lang-select {
+  appearance: none;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 8px 36px 8px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition: all var(--transition-fast);
+}
+
+.lang-select:focus {
+  border-color: var(--accent-secondary);
+  box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.15);
+}
+
+.lang-select-wrapper::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 4px solid transparent;
+  border-top-color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.workspace-body {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  flex: 1;
+  overflow: hidden;
+  background-color: var(--bg-primary);
+}
+
+.workspace-left-panel {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border-color);
+  overflow: hidden;
+  height: 100%;
+}
+
+.panel-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 8px 16px;
+  background-color: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border-color);
+  height: 42px;
+}
+
+.panel-tab {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  padding: 4px 14px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.panel-tab:hover {
+  color: var(--text-primary);
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.panel-tab.active {
+  background-color: var(--bg-secondary);
+  color: var(--accent-secondary);
+}
+
+.workspace-description-content {
+  padding: 24px;
+  overflow-y: auto;
+  flex: 1;
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.workspace-description-content h3 {
+  font-size: 1.1rem;
+  margin-top: 24px;
+  margin-bottom: 12px;
+  color: var(--text-primary);
+}
+
+.workspace-description-content h3:first-of-type {
+  margin-top: 0;
+}
+
+.workspace-description-content p {
+  margin-bottom: 16px;
+  color: var(--text-secondary);
+}
+
+.workspace-description-content ul {
+  margin-bottom: 16px;
+  padding-left: 20px;
+}
+
+.workspace-description-content li {
+  margin-bottom: 8px;
+  color: var(--text-secondary);
+}
+
+.workspace-example {
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-bottom: 20px;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+}
+
+.workspace-example-title {
+  font-weight: 700;
+  color: var(--accent-secondary);
+  margin-bottom: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+}
+
+.workspace-constraints {
+  background-color: rgba(245, 158, 11, 0.03);
+  border: 1px solid rgba(245, 158, 11, 0.15);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  margin-top: 20px;
+}
+
+.workspace-constraints h4 {
+  color: var(--warning);
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.workspace-leetcode-promo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 80%;
+  text-align: center;
+  padding: 32px;
+}
+
+.workspace-leetcode-promo svg {
+  color: #ffa116;
+  margin-bottom: 16px;
+}
+
+.workspace-leetcode-promo h3 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+
+.workspace-leetcode-promo p {
+  max-width: 320px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+.workspace-right-panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: 100%;
+}
+
+.editor-container {
+  flex: 1.4;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.editor-header, .output-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 20px;
+  background-color: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border-color);
+  height: 38px;
+}
+
+.editor-header span, .output-header span {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.editor-shortcuts {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.code-editor-textarea {
+  flex: 1;
+  background-color: #0b0c10;
+  color: #f3f4f6;
+  font-family: 'Fira Code', 'Courier New', monospace;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  padding: 20px;
+  border: none;
+  outline: none;
+  resize: none;
+  overflow-y: auto;
+  tab-size: 4;
+}
+
+.code-editor-textarea:focus {
+  background-color: #0d0e14;
+}
+
+.output-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.btn-clear-console {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.btn-clear-console:hover {
+  color: var(--text-primary);
+}
+
+.output-console {
+  flex: 1;
+  background-color: #07080b;
+  color: #9ca3af;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  padding: 18px 20px;
+  margin: 0;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+
+/* Compiler runner alerts */
+.output-success-msg {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.output-error-msg {
+  color: var(--error);
+  font-weight: 600;
+}
+

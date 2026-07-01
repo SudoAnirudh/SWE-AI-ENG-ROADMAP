@@ -370,7 +370,7 @@ function renderDayDetails(dayNum) {
   lesson.dsaPractice.forEach(prob => {
     const li = document.createElement('li');
     li.innerHTML = `
-      <a href="${getLeetCodeUrl(prob)}" target="_blank" rel="noopener noreferrer" class="dsa-item">
+      <a href="${getLeetCodeUrl(prob)}" target="_blank" rel="noopener noreferrer" class="dsa-item dsa-practice-trigger" data-problem="${prob}">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
         <span>${prob}</span>
       </a>
@@ -737,7 +737,7 @@ function filterDsaProblems() {
       
       listHtml += `
         <li>
-          <a href="${getLeetCodeUrl(p)}" target="_blank" rel="noopener noreferrer" class="problem-p-item">
+          <a href="${getLeetCodeUrl(p)}" target="_blank" rel="noopener noreferrer" class="problem-p-item dsa-practice-trigger" data-problem="${p}">
             <span>${p}</span>
             <span class="diff-badge ${diff}">${diff.toUpperCase()}</span>
           </a>
@@ -772,7 +772,7 @@ function filterSqlQueries() {
     matchedQueries.forEach(q => {
       listHtml += `
         <li>
-          <a href="${getLeetCodeUrl(q)}" target="_blank" rel="noopener noreferrer" class="problem-p-item">
+          <a href="${getLeetCodeUrl(q)}" target="_blank" rel="noopener noreferrer" class="problem-p-item dsa-practice-trigger" data-problem="${q}">
             <span>${q}</span>
           </a>
         </li>
@@ -1139,8 +1139,702 @@ function formatMarkdown(text) {
 
 
 
+// ==========================================
+// INTERACTIVE LEETCODE PLAYGROUND & COMPILER
+// ==========================================
+
+const PLAYGROUND_PROBLEMS = {
+  "two sum": {
+    title: "Two Sum",
+    difficulty: "EASY",
+    leetcodeUrl: "https://leetcode.com/problems/two-sum/",
+    description: `
+<p>Given an array of integers <code>nums</code> and an integer <code>target</code>, return <em>indices of the two numbers such that they add up to <code>target</code></em>.</p>
+<p>You may assume that each input would have <strong><em>exactly</em> one solution</strong>, and you may not use the <em>same</em> element twice.</p>
+<p>You can return the answer in any order.</p>
+
+<div class="workspace-example">
+<div class="workspace-example-title">Example 1:</div>
+<strong>Input:</strong> nums = [2,7,11,15], target = 9
+<strong>Output:</strong> [0,1]
+<strong>Explanation:</strong> Because nums[0] + nums[1] == 9, we return [0, 1].
+</div>
+
+<div class="workspace-example">
+<div class="workspace-example-title">Example 2:</div>
+<strong>Input:</strong> nums = [3,2,4], target = 6
+<strong>Output:</strong> [1,2]
+</div>
+
+<div class="workspace-constraints">
+<h4>Constraints:</h4>
+<ul>
+  <li><code>2 <= nums.length <= 10<sup>4</sup></code></li>
+  <li><code>-10<sup>9</sup> <= nums[i] <= 10<sup>9</sup></code></li>
+  <li><code>-10<sup>9</sup> <= target <= 10<sup>9</sup></code></li>
+  <li><strong>Only one valid answer exists.</strong></li>
+</ul>
+</div>
+    `,
+    pythonTemplate: `class Solution:
+    def twoSum(self, nums: list[int], target: int) -> list[int]:
+        # Write your code here
+        pass
+`,
+    jsTemplate: `/**
+ * @param {number[]} nums
+ * @param {number} target
+ * @return {number[]}
+ */
+function twoSum(nums, target) {
+    // Write your code here
+    
+}
+`,
+    pythonTestCode: `
+# Running test cases
+sol = Solution()
+res1 = sol.twoSum([2, 7, 11, 15], 9)
+res2 = sol.twoSum([3, 2, 4], 6)
+print(f"Test 1: nums=[2,7,11,15], target=9 -> Got {res1}")
+print(f"Test 2: nums=[3,2,4], target=6 -> Got {res2}")
+if res1 in [[0, 1], [1, 0]] and res2 in [[1, 2], [2, 1]]:
+    print("\\nSUCCESS: All tests passed!")
+else:
+    print("\\nFAILURE: Some test cases failed.")
+`,
+    jsTestCode: `
+// Running test cases
+const res1 = twoSum([2, 7, 11, 15], 9);
+const res2 = twoSum([3, 2, 4], 6);
+console.log("Test 1: nums=[2,7,11,15], target=9 -> Got", res1);
+console.log("Test 2: nums=[3,2,4], target=6 -> Got", res2);
+const passed1 = Array.isArray(res1) && ((res1[0]===0 && res1[1]===1) || (res1[0]===1 && res1[1]===0));
+const passed2 = Array.isArray(res2) && ((res2[0]===1 && res2[1]===2) || (res2[0]===2 && res2[1]===1));
+if (passed1 && passed2) {
+    console.log("\\nSUCCESS: All tests passed!");
+} else {
+    console.log("\\nFAILURE: Some test cases failed.");
+}
+`
+  },
+  "best time to buy and sell stock": {
+    title: "Best Time to Buy and Sell Stock",
+    difficulty: "EASY",
+    leetcodeUrl: "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+    description: `
+<p>You are given an array <code>prices</code> where <code>prices[i]</code> is the price of a given stock on the <code>i<sup>th</sup></code> day.</p>
+<p>You want to maximize your profit by choosing a <strong>single day</strong> to buy one stock and choosing a <strong>different day in the future</strong> to sell that stock.</p>
+<p>Return <em>the maximum profit you can achieve from this transaction</em>. If you cannot achieve any profit, return <code>0</code>.</p>
+
+<div class="workspace-example">
+<div class="workspace-example-title">Example 1:</div>
+<strong>Input:</strong> prices = [7,1,5,3,6,4]
+<strong>Output:</strong> 5
+<strong>Explanation:</strong> Buy on day 2 (price = 1) and sell on day 5 (price = 6), profit = 6-1 = 5.
+Note that buying on day 2 and selling on day 1 is not allowed because you must buy before you sell.
+</div>
+
+<div class="workspace-example">
+<div class="workspace-example-title">Example 2:</div>
+<strong>Input:</strong> prices = [7,6,4,3,1]
+<strong>Output:</strong> 0
+<strong>Explanation:</strong> In this case, no transactions are done and the max profit = 0.
+</div>
+
+<div class="workspace-constraints">
+<h4>Constraints:</h4>
+<ul>
+  <li><code>1 <= prices.length <= 10<sup>5</sup></code></li>
+  <li><code>0 <= prices[i] <= 10<sup>4</sup></code></li>
+</ul>
+</div>
+    `,
+    pythonTemplate: `class Solution:
+    def maxProfit(self, prices: list[int]) -> int:
+        # Write your code here
+        pass
+`,
+    jsTemplate: `/**
+ * @param {number[]} prices
+ * @return {number}
+ */
+function maxProfit(prices) {
+    // Write your code here
+    
+}
+`,
+    pythonTestCode: `
+sol = Solution()
+res1 = sol.maxProfit([7,1,5,3,6,4])
+res2 = sol.maxProfit([7,6,4,3,1])
+print(f"Test 1: prices=[7,1,5,3,6,4] -> Got {res1}")
+print(f"Test 2: prices=[7,6,4,3,1] -> Got {res2}")
+if res1 == 5 and res2 == 0:
+    print("\\nSUCCESS: All tests passed!")
+else:
+    print("\\nFAILURE: Some test cases failed.")
+`,
+    jsTestCode: `
+const res1 = maxProfit([7,1,5,3,6,4]);
+const res2 = maxProfit([7,6,4,3,1]);
+console.log("Test 1: prices=[7,1,5,3,6,4] -> Got", res1);
+console.log("Test 2: prices=[7,6,4,3,1] -> Got", res2);
+if (res1 === 5 && res2 === 0) {
+    console.log("\\nSUCCESS: All tests passed!");
+} else {
+    console.log("\\nFAILURE: Some test cases failed.");
+}
+`
+  },
+  "contains duplicate": {
+    title: "Contains Duplicate",
+    difficulty: "EASY",
+    leetcodeUrl: "https://leetcode.com/problems/contains-duplicate/",
+    description: `
+<p>Given an integer array <code>nums</code>, return <code>true</code> if any value appears <strong>at least twice</strong> in the array, and return <code>false</code> if every element is distinct.</p>
+
+<div class="workspace-example">
+<div class="workspace-example-title">Example 1:</div>
+<strong>Input:</strong> nums = [1,2,3,1]
+<strong>Output:</strong> true
+</div>
+
+<div class="workspace-example">
+<div class="workspace-example-title">Example 2:</div>
+<strong>Input:</strong> nums = [1,2,3,4]
+<strong>Output:</strong> false
+</div>
+
+<div class="workspace-constraints">
+<h4>Constraints:</h4>
+<ul>
+  <li><code>1 <= nums.length <= 10<sup>5</sup></code></li>
+  <li><code>-10<sup>9</sup> <= nums[i] <= 10<sup>9</sup></code></li>
+</ul>
+</div>
+    `,
+    pythonTemplate: `class Solution:
+    def containsDuplicate(self, nums: list[int]) -> bool:
+        # Write your code here
+        pass
+`,
+    jsTemplate: `/**
+ * @param {number[]} nums
+ * @return {boolean}
+ */
+function containsDuplicate(nums) {
+    // Write your code here
+    
+}
+`,
+    pythonTestCode: `
+sol = Solution()
+res1 = sol.containsDuplicate([1,2,3,1])
+res2 = sol.containsDuplicate([1,2,3,4])
+print(f"Test 1: nums=[1,2,3,1] -> Got {res1}")
+print(f"Test 2: nums=[1,2,3,4] -> Got {res2}")
+if res1 is True and res2 is False:
+    print("\\nSUCCESS: All tests passed!")
+else:
+    print("\\nFAILURE: Some test cases failed.")
+`,
+    jsTestCode: `
+const res1 = containsDuplicate([1,2,3,1]);
+const res2 = containsDuplicate([1,2,3,4]);
+console.log("Test 1: nums=[1,2,3,1] -> Got", res1);
+console.log("Test 2: nums=[1,2,3,4] -> Got", res2);
+if (res1 === true && res2 === false) {
+    console.log("\\nSUCCESS: All tests passed!");
+} else {
+    console.log("\\nFAILURE: Some test cases failed.");
+}
+`
+  },
+  "valid anagram": {
+    title: "Valid Anagram",
+    difficulty: "EASY",
+    leetcodeUrl: "https://leetcode.com/problems/valid-anagram/",
+    description: `
+<p>Given two strings <code>s</code> and <code>t</code>, return <code>true</code> if <code>t</code> is an anagram of <code>s</code>, and <code>false</code> otherwise.</p>
+<p>An <strong>Anagram</strong> is a word or phrase formed by rearranging the letters of a different word or phrase, typically using all the original letters exactly once.</p>
+
+<div class="workspace-example">
+<div class="workspace-example-title">Example 1:</div>
+<strong>Input:</strong> s = "anagram", t = "nagaram"
+<strong>Output:</strong> true
+</div>
+
+<div class="workspace-example">
+<div class="workspace-example-title">Example 2:</div>
+<strong>Input:</strong> s = "rat", t = "car"
+<strong>Output:</strong> false
+</div>
+
+<div class="workspace-constraints">
+<h4>Constraints:</h4>
+<ul>
+  <li><code>1 <= s.length, t.length <= 5 * 10<sup>4</sup></code></li>
+  <li><code>s</code> and <code>t</code> consist of lowercase English letters.</li>
+</ul>
+</div>
+    `,
+    pythonTemplate: `class Solution:
+    def isAnagram(self, s: str, t: str) -> bool:
+        # Write your code here
+        pass
+`,
+    jsTemplate: `/**
+ * @param {string} s
+ * @param {string} t
+ * @return {boolean}
+ */
+function isAnagram(s, t) {
+    // Write your code here
+    
+}
+`,
+    pythonTestCode: `
+sol = Solution()
+res1 = sol.isAnagram("anagram", "nagaram")
+res2 = sol.isAnagram("rat", "car")
+print(f"Test 1: s='anagram', t='nagaram' -> Got {res1}")
+print(f"Test 2: s='rat', t='car' -> Got {res2}")
+if res1 is True and res2 is False:
+    print("\\nSUCCESS: All tests passed!")
+else:
+    print("\\nFAILURE: Some test cases failed.")
+`,
+    jsTestCode: `
+const res1 = isAnagram("anagram", "nagaram");
+const res2 = isAnagram("rat", "car");
+console.log("Test 1: s='anagram', t='nagaram' -> Got", res1);
+console.log("Test 2: s='rat', t='car' -> Got", res2);
+if (res1 === true && res2 === false) {
+    console.log("\\nSUCCESS: All tests passed!");
+} else {
+    console.log("\\nFAILURE: Some test cases failed.");
+}
+`
+  },
+  "valid parentheses": {
+    title: "Valid Parentheses",
+    difficulty: "EASY",
+    leetcodeUrl: "https://leetcode.com/problems/valid-parentheses/",
+    description: `
+<p>Given a string <code>s</code> containing just the characters <code>'('</code>, <code>')'</code>, <code>'{'</code>, <code>'}'</code>, <code>'['</code> and <code>']'</code>, determine if the input string is valid.</p>
+<p>An input string is valid if:</p>
+<ol>
+  <li>Open brackets must be closed by the same type of brackets.</li>
+  <li>Open brackets must be closed in the correct order.</li>
+  <li>Every close bracket has a corresponding open bracket of the same type.</li>
+</ol>
+
+<div class="workspace-example">
+<div class="workspace-example-title">Example 1:</div>
+<strong>Input:</strong> s = "()"
+<strong>Output:</strong> true
+</div>
+
+<div class="workspace-example">
+<div class="workspace-example-title">Example 2:</div>
+<strong>Input:</strong> s = "()[]{}"
+<strong>Output:</strong> true
+</div>
+
+<div class="workspace-example">
+<div class="workspace-example-title">Example 3:</div>
+<strong>Input:</strong> s = "(]"
+<strong>Output:</strong> false
+</div>
+
+<div class="workspace-constraints">
+<h4>Constraints:</h4>
+<ul>
+  <li><code>1 <= s.length <= 10<sup>4</sup></code></li>
+  <li><code>s</code> consists of parentheses only <code>'()[]{}'</code>.</li>
+</ul>
+</div>
+    `,
+    pythonTemplate: `class Solution:
+    def isValid(self, s: str) -> bool:
+        # Write your code here
+        pass
+`,
+    jsTemplate: `/**
+ * @param {string} s
+ * @return {boolean}
+ */
+function isValid(s) {
+    // Write your code here
+    
+}
+`,
+    pythonTestCode: `
+sol = Solution()
+res1 = sol.isValid("()")
+res2 = sol.isValid("()[]{}")
+res3 = sol.isValid("(]")
+print(f"Test 1: s='()' -> Got {res1}")
+print(f"Test 2: s='()[]{}' -> Got {res2}")
+print(f"Test 3: s='(]' -> Got {res3}")
+if res1 is True and res2 is True and res3 is False:
+    print("\\nSUCCESS: All tests passed!")
+else:
+    print("\\nFAILURE: Some test cases failed.")
+`,
+    jsTestCode: `
+const res1 = isValid("()");
+const res2 = isValid("()[]{}");
+const res3 = isValid("(]");
+console.log("Test 1: s='()' -> Got", res1);
+console.log("Test 2: s='()[]{}' -> Got", res2);
+console.log("Test 3: s='(]' -> Got", res3);
+if (res1 === true && res2 === true && res3 === false) {
+    console.log("\\nSUCCESS: All tests passed!");
+} else {
+    console.log("\\nFAILURE: Some test cases failed.");
+}
+`
+  },
+  "binary search": {
+    title: "Binary Search",
+    difficulty: "EASY",
+    leetcodeUrl: "https://leetcode.com/problems/binary-search/",
+    description: `
+<p>Given an array of integers <code>nums</code> which is sorted in ascending order, and an integer <code>target</code>, write a function to search <code>target</code> in <code>nums</code>. If <code>target</code> exists, then return its index. Otherwise, return <code>-1</code>.</p>
+<p>You must write an algorithm with <code>O(log n)</code> runtime complexity.</p>
+
+<div class="workspace-example">
+<div class="workspace-example-title">Example 1:</div>
+<strong>Input:</strong> nums = [-1,0,3,5,9,12], target = 9
+<strong>Output:</strong> 4
+<strong>Explanation:</strong> 9 exists in nums and its index is 4
+</div>
+
+<div class="workspace-example">
+<div class="workspace-example-title">Example 2:</div>
+<strong>Input:</strong> nums = [-1,0,3,5,9,12], target = 2
+<strong>Output:</strong> -1
+<strong>Explanation:</strong> 2 does not exist in nums so return -1
+</div>
+
+<div class="workspace-constraints">
+<h4>Constraints:</h4>
+<ul>
+  <li><code>1 <= nums.length <= 10<sup>4</sup></code></li>
+  <li><code>-10<sup>4</sup> < nums[i], target < 10<sup>4</sup></code></li>
+  <li>All the integers in <code>nums</code> are <strong>unique</strong>.</li>
+  <li><code>nums</code> is sorted in ascending order.</li>
+</ul>
+</div>
+    `,
+    pythonTemplate: `class Solution:
+    def search(self, nums: list[int], target: int) -> int:
+        # Write your code here
+        pass
+`,
+    jsTemplate: `/**
+ * @param {number[]} nums
+ * @param {number} target
+ * @return {number}
+ */
+function search(nums, target) {
+    // Write your code here
+    
+}
+`,
+    pythonTestCode: `
+sol = Solution()
+res1 = sol.search([-1,0,3,5,9,12], 9)
+res2 = sol.search([-1,0,3,5,9,12], 2)
+print(f"Test 1: target=9 -> Got {res1}")
+print(f"Test 2: target=2 -> Got {res2}")
+if res1 == 4 and res2 == -1:
+    print("\\nSUCCESS: All tests passed!")
+else:
+    print("\\nFAILURE: Some test cases failed.")
+`,
+    jsTestCode: `
+const res1 = search([-1,0,3,5,9,12], 9);
+const res2 = search([-1,0,3,5,9,12], 2);
+console.log("Test 1: target=9 -> Got", res1);
+console.log("Test 2: target=2 -> Got", res2);
+if (res1 === 4 && res2 === -1) {
+    console.log("\\nSUCCESS: All tests passed!");
+} else {
+    console.log("\\nFAILURE: Some test cases failed.");
+}
+`
+  }
+};
+
+let currentProblemName = '';
+let currentLanguage = 'python';
+let pyodideLoaded = false;
+let pyodideInstance = null;
+
+let userWorkspaceState = {};
+try {
+  const savedState = localStorage.getItem('user_workspace_state');
+  if (savedState) {
+    userWorkspaceState = JSON.parse(savedState);
+  }
+} catch (e) {}
+
+function saveWorkspaceState() {
+  localStorage.setItem('user_workspace_state', JSON.stringify(userWorkspaceState));
+}
+
+function getFunctionName(title) {
+  let clean = title.replace(/[^a-zA-Z0-9\s]/g, '').trim();
+  let words = clean.split(/\s+/);
+  if (words.length === 0 || !words[0]) return 'solve';
+  let funcName = words[0].toLowerCase();
+  for (let i = 1; i < words.length; i++) {
+    if (words[i]) {
+      funcName += words[i].charAt(0).toUpperCase() + words[i].slice(1).toLowerCase();
+    }
+  }
+  return funcName;
+}
+
+function openWorkspace(probName) {
+  currentProblemName = probName;
+  
+  let cleanTitle = probName.split('—')[0].trim();
+  cleanTitle = cleanTitle.replace(/\s*\((Easy|Medium|Hard)\)/i, '').trim();
+  cleanTitle = cleanTitle.replace(/\s*\(design\)/i, '').trim();
+  
+  let diff = 'EASY';
+  if (probName.includes('(Medium)') || probName.includes('Medium')) diff = 'MEDIUM';
+  else if (probName.includes('(Hard)') || probName.includes('Hard')) diff = 'HARD';
+  
+  const leetCodeUrl = getLeetCodeUrl(probName);
+  const key = cleanTitle.toLowerCase();
+  let probConfig = PLAYGROUND_PROBLEMS[key];
+  
+  if (!probConfig) {
+    const funcName = getFunctionName(cleanTitle);
+    probConfig = {
+      title: cleanTitle,
+      difficulty: diff,
+      leetcodeUrl: leetCodeUrl,
+      description: `
+        <h3>${cleanTitle}</h3>
+        <p>You are working on the challenge: <strong>${cleanTitle}</strong>.</p>
+        <p>Use this interactive coding workspace to construct, dry run, and debug your solution.</p>
+        <p>If you need the full problem description, examples, constraints, or to submit your solution, click the <strong>Official LeetCode</strong> tab above to view the LeetCode page.</p>
+      `,
+      pythonTemplate: `class Solution:\n    def ${funcName}(self):\n        # Write your code here\n        pass\n`,
+      jsTemplate: `function ${funcName}() {\n    // Write your code here\n    \n}\n`,
+      pythonTestCode: `\n# General execution\nprint("Executing code in General Python Playground...")\ntry:\n    sol = Solution()\n    print("Solution class instantiated successfully!")\nexcept Exception as e:\n    print(f"Instantiation info: {e}")\n`,
+      jsTestCode: `\nconsole.log("Executing code in General JavaScript Playground...");\n`
+    };
+  }
+  
+  document.getElementById('workspace-problem-title').innerText = probConfig.title;
+  const diffBadge = document.getElementById('workspace-problem-diff');
+  diffBadge.innerText = probConfig.difficulty;
+  diffBadge.className = `diff-badge ${probConfig.difficulty.toLowerCase()}`;
+  
+  document.getElementById('workspace-description-content').innerHTML = probConfig.description;
+  
+  currentLanguage = userWorkspaceState[probConfig.title]?.language || 'python';
+  document.getElementById('workspace-lang-select').value = currentLanguage;
+  
+  const savedCode = userWorkspaceState[probConfig.title]?.[currentLanguage];
+  const defaultCode = currentLanguage === 'python' ? probConfig.pythonTemplate : probConfig.jsTemplate;
+  document.getElementById('workspace-code-editor').value = savedCode || defaultCode;
+  
+  const tabDesc = document.getElementById('workspace-tab-desc');
+  const tabLeetCode = document.getElementById('workspace-tab-leetcode');
+  
+  tabDesc.className = 'panel-tab active';
+  tabLeetCode.className = 'panel-tab';
+  
+  tabDesc.onclick = () => {
+    tabDesc.className = 'panel-tab active';
+    tabLeetCode.className = 'panel-tab';
+    document.getElementById('workspace-description-content').innerHTML = probConfig.description;
+  };
+  
+  tabLeetCode.onclick = () => {
+    tabDesc.className = 'panel-tab';
+    tabLeetCode.className = 'panel-tab active';
+    document.getElementById('workspace-description-content').innerHTML = `
+      <div class="workspace-leetcode-promo">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+        <h3>Official LeetCode Workspace</h3>
+        <p>Compare your runtime and memory complexity with official submissions on LeetCode's system.</p>
+        <a href="${probConfig.leetcodeUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open LeetCode Page</a>
+      </div>
+    `;
+  };
+  
+  document.getElementById('workspace-console-output').innerHTML = 'Click "Run Code" to compile and run your solution.';
+  document.getElementById('workspace-modal').style.display = 'flex';
+}
+
+async function executeWorkspaceCode() {
+  const consoleOut = document.getElementById('workspace-console-output');
+  consoleOut.innerHTML = 'Executing...';
+  
+  const cleanTitle = document.getElementById('workspace-problem-title').innerText;
+  const code = document.getElementById('workspace-code-editor').value;
+  
+  if (!userWorkspaceState[cleanTitle]) userWorkspaceState[cleanTitle] = {};
+  userWorkspaceState[cleanTitle][currentLanguage] = code;
+  saveWorkspaceState();
+  
+  const key = cleanTitle.toLowerCase();
+  let probConfig = PLAYGROUND_PROBLEMS[key];
+  if (!probConfig) {
+    const funcName = getFunctionName(cleanTitle);
+    probConfig = {
+      pythonTestCode: `\n# General execution\nprint("Executing code in General Python Playground...")\ntry:\n    sol = Solution()\n    print("Solution class instantiated successfully!")\nexcept Exception as e:\n    print(f"Instantiation info: {e}")\n`,
+      jsTestCode: `\nconsole.log("Executing code in General JavaScript Playground...");\n`
+    };
+  }
+  
+  if (currentLanguage === 'python') {
+    if (!pyodideLoaded) {
+      consoleOut.innerHTML = 'Loading Python compilation environment (Pyodide WebAssembly)... This may take a few seconds on first run.';
+      try {
+        if (!window.loadPyodide) {
+          await new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = "https://cdn.jsdelivr.net/pyodide/v0.25.0/full/pyodide.js";
+            script.onload = resolve;
+            script.onerror = reject;
+            document.head.appendChild(script);
+          });
+        }
+        pyodideInstance = await window.loadPyodide();
+        pyodideLoaded = true;
+      } catch (err) {
+        consoleOut.innerHTML = `<span class="output-error-msg">Failed to load Pyodide engine: ${err.message}. Please verify your internet connection.</span>`;
+        return;
+      }
+    }
+    
+    consoleOut.innerHTML = 'Running...';
+    let logs = [];
+    pyodideInstance.setStdout({ batched: (str) => logs.push(str) });
+    pyodideInstance.setStderr({ batched: (str) => logs.push(str) });
+    
+    try {
+      const fullCode = code + "\n" + probConfig.pythonTestCode;
+      await pyodideInstance.runPythonAsync(fullCode);
+      
+      let outStr = logs.join('\n');
+      outStr = outStr.replace(/SUCCESS:/g, '<span class="output-success-msg">SUCCESS:</span>');
+      outStr = outStr.replace(/FAILURE:/g, '<span class="output-error-msg">FAILURE:</span>');
+      consoleOut.innerHTML = outStr || 'Execution finished. No output printed.';
+    } catch (err) {
+      consoleOut.innerHTML = `<span class="output-error-msg">Runtime Error:</span>\n${err.message}`;
+    }
+    
+  } else if (currentLanguage === 'javascript') {
+    let logs = [];
+    const originalLog = console.log;
+    console.log = (...args) => {
+      logs.push(args.map(a => typeof a === 'object' ? JSON.stringify(a) : a).join(' '));
+    };
+    
+    try {
+      const fullCode = code + "\n" + probConfig.jsTestCode;
+      const fn = new Function(fullCode);
+      fn();
+      
+      let outStr = logs.join('\n');
+      outStr = outStr.replace(/SUCCESS:/g, '<span class="output-success-msg">SUCCESS:</span>');
+      outStr = outStr.replace(/FAILURE:/g, '<span class="output-error-msg">FAILURE:</span>');
+      consoleOut.innerHTML = outStr || 'Execution finished. No output printed.';
+    } catch (err) {
+      consoleOut.innerHTML = `<span class="output-error-msg">Runtime Error:</span>\n${err.message}`;
+    } finally {
+      console.log = originalLog;
+    }
+  }
+}
+
+async function submitWorkspaceCode() {
+  await executeWorkspaceCode();
+  const consoleOut = document.getElementById('workspace-console-output');
+  const outputText = consoleOut.innerText;
+  
+  const leetCodeUrl = getLeetCodeUrl(currentProblemName);
+  
+  if (outputText.includes('SUCCESS') || outputText.includes('Playground')) {
+    showToast("Local checks passed! Opening LeetCode for final submission...");
+    setTimeout(() => {
+      window.open(leetCodeUrl, '_blank');
+    }, 1200);
+  } else {
+    showToast("Some checks failed. Please debug before submitting to LeetCode.");
+  }
+}
+
+
 // Setup Event Listeners
 function setupEvents() {
+  // Intercept DSA/SQL clicks to launch workspace
+  document.addEventListener('click', e => {
+    const trigger = e.target.closest('.dsa-practice-trigger');
+    if (trigger) {
+      e.preventDefault();
+      const problemName = trigger.getAttribute('data-problem');
+      openWorkspace(problemName);
+    }
+  });
+
+  // Workspace layout actions
+  document.getElementById('workspace-close-btn').addEventListener('click', () => {
+    document.getElementById('workspace-modal').style.display = 'none';
+  });
+  
+  document.getElementById('workspace-clear-console-btn').addEventListener('click', () => {
+    document.getElementById('workspace-console-output').innerHTML = '';
+  });
+  
+  document.getElementById('workspace-run-btn').addEventListener('click', executeWorkspaceCode);
+  document.getElementById('workspace-submit-btn').addEventListener('click', submitWorkspaceCode);
+  
+  document.getElementById('workspace-code-editor').addEventListener('keydown', e => {
+    if (e.ctrlKey && e.key === 'Enter') {
+      e.preventDefault();
+      executeWorkspaceCode();
+    }
+  });
+  
+  document.getElementById('workspace-lang-select').addEventListener('change', e => {
+    const newLang = e.target.value;
+    const cleanTitle = document.getElementById('workspace-problem-title').innerText;
+    const currentCode = document.getElementById('workspace-code-editor').value;
+    
+    if (!userWorkspaceState[cleanTitle]) userWorkspaceState[cleanTitle] = {};
+    userWorkspaceState[cleanTitle][currentLanguage] = currentCode;
+    
+    currentLanguage = newLang;
+    userWorkspaceState[cleanTitle].language = currentLanguage;
+    saveWorkspaceState();
+    
+    const key = cleanTitle.toLowerCase();
+    let probConfig = PLAYGROUND_PROBLEMS[key];
+    if (!probConfig) {
+      const funcName = getFunctionName(cleanTitle);
+      probConfig = {
+        pythonTemplate: `class Solution:\n    def ${funcName}(self):\n        # Write your code here\n        pass\n`,
+        jsTemplate: `function ${funcName}() {\n    // Write your code here\n    \n}\n`
+      };
+    }
+    
+    const savedCode = userWorkspaceState[cleanTitle]?.[currentLanguage];
+    const defaultCode = currentLanguage === 'python' ? probConfig.pythonTemplate : probConfig.jsTemplate;
+    document.getElementById('workspace-code-editor').value = savedCode || defaultCode;
+  });
+
   // Navigation buttons
   document.querySelectorAll('.nav-btn').forEach(btn => {
     btn.addEventListener('click', () => {

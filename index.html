@@ -398,6 +398,64 @@
     </main>
   </div>
 
+  <!-- LeetCode Workspace Modal -->
+  <div class="modal-overlay" id="workspace-modal" style="display: none;">
+    <div class="workspace-modal-container">
+      <div class="workspace-header">
+        <div class="workspace-title-area">
+          <span class="workspace-back-btn" id="workspace-close-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            Back to Roadmap
+          </span>
+          <h2 id="workspace-problem-title">Two Sum</h2>
+          <span class="diff-badge" id="workspace-problem-diff">EASY</span>
+        </div>
+        <div class="workspace-actions">
+          <div class="lang-select-wrapper">
+            <select id="workspace-lang-select" class="lang-select">
+              <option value="python">Python</option>
+              <option value="javascript">JavaScript</option>
+            </select>
+          </div>
+          <button class="btn btn-secondary" id="workspace-run-btn">Run Code</button>
+          <button class="btn btn-primary" id="workspace-submit-btn">Submit Code</button>
+        </div>
+      </div>
+      
+      <div class="workspace-body">
+        <!-- Left Panel: Problem Description -->
+        <div class="workspace-left-panel">
+          <div class="panel-tabs">
+            <button class="panel-tab active" id="workspace-tab-desc">Description</button>
+            <button class="panel-tab" id="workspace-tab-leetcode">Official LeetCode</button>
+          </div>
+          <div class="panel-content" id="workspace-description-content">
+            <!-- Problem Description Text -->
+          </div>
+        </div>
+        
+        <!-- Right Panel: Code Editor & Output -->
+        <div class="workspace-right-panel">
+          <div class="editor-container">
+            <div class="editor-header">
+              <span>Code Editor</span>
+              <span class="editor-shortcuts">Ctrl + Enter to Run</span>
+            </div>
+            <textarea id="workspace-code-editor" spellcheck="false" class="code-editor-textarea" placeholder="# Write your solution here..."></textarea>
+          </div>
+          
+          <div class="output-container">
+            <div class="output-header">
+              <span>Console Output</span>
+              <button class="btn-clear-console" id="workspace-clear-console-btn">Clear</button>
+            </div>
+            <pre class="output-console" id="workspace-console-output">Click "Run Code" to compile and run your solution.</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div class="toast-container" id="toast-container"></div>
 
