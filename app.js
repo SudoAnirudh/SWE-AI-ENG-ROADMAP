@@ -369,10 +369,11 @@ function renderDayDetails(dayNum) {
   dsaList.innerHTML = '';
   lesson.dsaPractice.forEach(prob => {
     const li = document.createElement('li');
-    li.className = 'dsa-item';
     li.innerHTML = `
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-      <span>${prob}</span>
+      <a href="${getLeetCodeUrl(prob)}" target="_blank" rel="noopener noreferrer" class="dsa-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+        <span>${prob}</span>
+      </a>
     `;
     dsaList.appendChild(li);
   });
@@ -735,9 +736,11 @@ function filterDsaProblems() {
       else if (p.includes('(Hard)')) diff = 'hard';
       
       listHtml += `
-        <li class="problem-p-item">
-          <span>${p}</span>
-          <span class="diff-badge ${diff}">${diff.toUpperCase()}</span>
+        <li>
+          <a href="${getLeetCodeUrl(p)}" target="_blank" rel="noopener noreferrer" class="problem-p-item">
+            <span>${p}</span>
+            <span class="diff-badge ${diff}">${diff.toUpperCase()}</span>
+          </a>
         </li>
       `;
     });
@@ -768,8 +771,10 @@ function filterSqlQueries() {
     let listHtml = '';
     matchedQueries.forEach(q => {
       listHtml += `
-        <li class="problem-p-item">
-          <span>${q}</span>
+        <li>
+          <a href="${getLeetCodeUrl(q)}" target="_blank" rel="noopener noreferrer" class="problem-p-item">
+            <span>${q}</span>
+          </a>
         </li>
       `;
     });
@@ -1015,6 +1020,91 @@ function showToast(message, type = "success") {
     toast.style.animation = "slideIn 0.3s ease reverse";
     setTimeout(() => toast.remove(), 300);
   }, 3500);
+}
+
+// Helper to generate LeetCode URL from problem title
+function getLeetCodeUrl(name) {
+  if (!name) return '#';
+  
+  // 1. Remove LeetCode suffix if present (e.g. " — LeetCode 1")
+  let cleanName = name.split('—')[0].trim();
+  
+  // 2. Remove difficulty indicator suffix (e.g. " (Easy)", " (Medium)", " (Hard)")
+  cleanName = cleanName.replace(/\s*\((Easy|Medium|Hard)\)/i, '').trim();
+  
+  // 3. Remove " (design)" suffix if present
+  cleanName = cleanName.replace(/\s*\(design\)/i, '').trim();
+  
+  const lowerName = cleanName.toLowerCase();
+  
+  // 4. Handle specific problem mappings to ensure 100% correct URL matches
+  if (lowerName.includes("two sum ii")) {
+    return "https://leetcode.com/problems/two-sum-ii-input-is-sorted/";
+  }
+  if (lowerName.includes("linked list cycle (floyd's)") || lowerName.includes("linked list cycle")) {
+    return "https://leetcode.com/problems/linked-list-cycle/";
+  }
+  if (lowerName.includes("maximum subarray")) {
+    return "https://leetcode.com/problems/maximum-subarray/";
+  }
+  if (lowerName.includes("network delay time")) {
+    return "https://leetcode.com/problems/network-delay-time/";
+  }
+  if (lowerName.includes("alien dictionary")) {
+    return "https://leetcode.com/problems/alien-dictionary/";
+  }
+  if (lowerName.includes("implement trie")) {
+    return "https://leetcode.com/problems/implement-trie-prefix-tree/";
+  }
+  if (lowerName.includes("last person to fit in the elevator/bus") || lowerName.includes("last person to fit in the bus")) {
+    return "https://leetcode.com/problems/last-person-to-fit-in-the-bus/";
+  }
+  if (lowerName.includes("game play analysis i")) {
+    return "https://leetcode.com/problems/game-play-analysis-i/";
+  }
+  if (lowerName.includes("product sales analysis i")) {
+    return "https://leetcode.com/problems/product-sales-analysis-i/";
+  }
+  if (lowerName.includes("employees earning more than their managers")) {
+    return "https://leetcode.com/problems/employees-earning-more-than-their-managers/";
+  }
+  if (lowerName.includes("sales analysis (running totals)")) {
+    return "https://leetcode.com/problems/find-cumulative-salary-of-an-employee/";
+  }
+  if (lowerName.includes("cumulative salary of an employee")) {
+    return "https://leetcode.com/problems/find-cumulative-salary-of-an-employee/";
+  }
+  if (lowerName.includes("moving average calculations")) {
+    return "https://leetcode.com/problems/restaurant-growth/";
+  }
+  if (lowerName.includes("lowest common ancestor of a bst")) {
+    return "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/";
+  }
+  if (lowerName.includes("insert into a bst")) {
+    return "https://leetcode.com/problems/insert-into-a-binary-search-tree/";
+  }
+  if (lowerName.includes("convert sorted array to binary search tree")) {
+    return "https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/";
+  }
+  if (lowerName.includes("binary search tree iterator")) {
+    return "https://leetcode.com/problems/binary-search-tree-iterator/";
+  }
+  if (lowerName.includes("trim a binary search tree")) {
+    return "https://leetcode.com/problems/trim-a-binary-search-tree/";
+  }
+  if (lowerName.includes("next greater element i")) {
+    return "https://leetcode.com/problems/next-greater-element-i/";
+  }
+
+  // 5. Default slugification: lowercase, alphanumeric + spaces/hyphens only, spaces -> hyphens
+  let slug = cleanName
+    .toLowerCase()
+    .replace(/\//g, '-')
+    .replace(/[^a-z0-9\s\-]/g, '')
+    .trim()
+    .replace(/[\s\-]+/g, '-');
+    
+  return `https://leetcode.com/problems/${slug}/`;
 }
 
 // Simplistic Markdown Formatter
